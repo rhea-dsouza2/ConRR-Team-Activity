@@ -1,3 +1,4 @@
+Data Cleaning 
 install.packages("dplyr")
 library(dplyr)
 
@@ -10,21 +11,14 @@ TEAM_DATA <- TEAM_DATA %>%
 TEAM_DATA <- TEAM_DATA %>%
   mutate(SES5 = "NA")
 
-
-
 head(TEAM_DATA)
-
 head(A)
-
 head(B)
-
 head(P)
 
 head(SouthEast)
 
 library(dplyr)
-
-
 
 TEAM_DATA <- TEAM_DATA %>%
   rename(
@@ -51,11 +45,9 @@ COMBINED_DATA <- COMBINED_DATA %>%
     TRUE ~ Smoker
   ))
 
-
 COMBINED_DATA <- COMBINED_DATA %>%
   mutate(PH = case_when(
     toupper(trimws(PH)) %in% c("Y", "YES", "YES SOMETIMES", "YES OFTEN") ~ "Y",
     toupper(trimws(PH)) %in% c("N", "NO") ~ "N",
     TRUE ~ as.character(PH)
   ))
-
