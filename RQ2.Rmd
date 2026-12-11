@@ -1,0 +1,41 @@
+---
+title: "RQ2"
+author: "Rhea"
+date: "2026-12-11"
+output: html_document
+---
+RQ2 - Assess the prevalence of health issues in the cohort (adjusting for factors)
+
+Reading data into R
+```{r}
+A <- read.csv("A.csv")
+B <- read.csv("B.csv")
+P <- read.csv("P.csv")
+SE <- read.csv("SouthEast.csv")
+Z <- read.csv("TEAM-DATA.csv")
+```
+Data cleaning code from git hub repo
+```{r}
+Combined <- read.csv("COMBINED_DATA")
+```
+Installing packages needing for analysis
+```{r}
+install.packages("librarian")
+library(librarian)
+```
+Physical activity needs to be converted into factors, with no=1 as our reference point. (no=1, yes,sometimes=2, yes,often=3)
+```{r}
+COMBINED_DATA$PH <- as.factor(COMBINED_DATA$PH)
+```
+Prevalance
+```{r}
+library(dplyr)
+df |>
+group_by(group_var) |>
+summarise(
+cases = sum(case_ind == 1, na.rm = TRUE),
+total = n(),
+prevalence = cases / total,
+prevalence_pct = prevalence * 100
+)
+```
