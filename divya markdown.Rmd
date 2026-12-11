@@ -1,6 +1,8 @@
 Hello 
 This is a **R Markdown** test 
 
+library(penguins)
+
 penguins: 
 ```{r echo=FALSE}
 dim(penguins)
